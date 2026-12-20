@@ -4,15 +4,6 @@ An end-to-end data governance case study: trace lineage across a (synthetic) ret
 
 > Which reports break if a source system fails? Which assets have no owner, no quality checks or unclassified PII? How far is the organisation from its target operating model, and what should be fixed first?
 
-A 41-second walkthrough video is included at `output/lineage_tom_walkthrough.mp4`.
-
-![Impact analysis](output/preview/03_impact.png)
-
-
-https://github.com/user-attachments/assets/d6320959-e35d-4f80-9fda-42989252aad7
-
-
-
 ## What it does
 
 - **Lineage mapping**: 50 assets (sources, staging, core, marts, reports) and 72 dependencies in a SQLite metadata warehouse.
@@ -75,6 +66,10 @@ output/     analysis.json, CSV exports, preview stills, lineage_tom_walkthrough.
 run_all.py  runs the whole pipeline
 ```
 
+
+A 41-second walkthrough video is included at `output/lineage_tom_walkthrough.mp4`.
+
+https://github.com/user-attachments/assets/d6320959-e35d-4f80-9fda-42989252aad7
 ## Make it your own
 
 Replace `src/generate_data.py` with an export from your catalog or lineage tool (same three CSV shapes), then re-run `python run_all.py`. Natural extensions: column-level lineage, OpenLineage ingestion, per-domain TOM scorecards, scheduled refresh.
