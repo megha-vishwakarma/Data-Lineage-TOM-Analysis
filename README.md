@@ -8,6 +8,11 @@ A 41-second walkthrough video is included at `output/lineage_tom_walkthrough.mp4
 
 ![Impact analysis](output/preview/03_impact.png)
 
+
+https://github.com/user-attachments/assets/d6320959-e35d-4f80-9fda-42989252aad7
+
+
+
 ## What it does
 
 - **Lineage mapping**: 50 assets (sources, staging, core, marts, reports) and 72 dependencies in a SQLite metadata warehouse.
