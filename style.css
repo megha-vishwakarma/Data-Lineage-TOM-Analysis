@@ -1,0 +1,190 @@
+/* Data Lineage & TOM Analysis dashboard — plain CSS, no JavaScript */
+
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #5b6b82;
+  --line: #e2e8f0;
+  --accent: #2563eb;
+  --good: #16a34a;
+  --warn: #d97706;
+  --bad: #e11d48;
+  --edge: #94a3b8;
+  --impact: #e11d48;
+  --track: #e8edf5;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 6px 20px rgba(15, 23, 42, .05);
+  --c-SOURCE: #d97706;
+  --c-STAGING: #0284c7;
+  --c-CORE: #6366f1;
+  --c-MART: #059669;
+  --c-REPORT: #db2777;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --card: #111b2e;
+    --ink: #e5edf7;
+    --muted: #93a4bd;
+    --line: #22304a;
+    --accent: #60a5fa;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #fb7185;
+    --edge: #4b5d7a;
+    --impact: #fb7185;
+    --track: #1b2740;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .25);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
+
+/* ---------- header ---------- */
+header.hero { padding: 44px 0 28px; }
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent);
+}
+h1 { margin: 6px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+.lede { margin: 0; max-width: 760px; color: var(--muted); font-size: 17px; }
+.stack { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.stack span {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--muted);
+}
+
+/* ---------- cards & grids ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow); padding: 22px;
+}
+section { margin-top: 28px; }
+section > h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.01em; }
+section > .sub { margin: 0 0 14px; color: var(--muted); max-width: 820px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.kpi { padding: 18px 20px; }
+.kpi .label { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kpi .value { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin-top: 4px; }
+.kpi .note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.kpi .value small { font-size: 16px; font-weight: 600; color: var(--muted); }
+
+.cols { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 920px) { .cols { grid-template-columns: 1fr; } }
+
+video { width: 100%; border-radius: 10px; background: #000; display: block; }
+
+/* ---------- lineage graph ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .dash { width: 22px; height: 0; border-top: 2px dashed var(--warn); border-radius: 0; vertical-align: 3px; }
+.graph-scroll { overflow-x: auto; }
+svg.graph { display: block; width: 100%; min-width: 900px; height: auto; }
+.graph text { font: 10.5px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+.graph .colhead { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.graph .colsub { font-size: 11px; fill: var(--muted); }
+
+.graph .edge { fill: none; stroke: var(--edge); stroke-width: 1.2; opacity: .55; transition: opacity .15s; }
+.graph .edge.skip { stroke: var(--warn); stroke-width: 1.8; stroke-dasharray: 6 4; opacity: 1; }
+.graph .node { cursor: pointer; transition: opacity .15s; }
+.graph .node rect.box { stroke-width: 1.4; transition: fill .15s, stroke .15s; }
+.graph .node:hover rect.box { stroke-width: 2.4; }
+/* opaque plate under each tinted box so edges never show through the labels */
+.graph .node rect.plate { fill: var(--card); stroke: none; }
+
+.graph .l-SOURCE rect.box  { stroke: var(--c-SOURCE);  fill: rgba(217, 119, 6, .13); }
+.graph .l-STAGING rect.box { stroke: var(--c-STAGING); fill: rgba(2, 132, 199, .13); }
+.graph .l-CORE rect.box    { stroke: var(--c-CORE);    fill: rgba(99, 102, 241, .14); }
+.graph .l-MART rect.box    { stroke: var(--c-MART);    fill: rgba(5, 150, 105, .13); }
+.graph .l-REPORT rect.box  { stroke: var(--c-REPORT);  fill: rgba(219, 39, 119, .12); }
+
+.graph .dot.g0 { fill: var(--good); }
+.graph .dot.g1 { fill: var(--warn); }
+.graph .dot.g2 { fill: var(--bad); }
+
+/* Hovering a node dims everything, then lineage_hover.css re-lights its downstream impact */
+.graph:has(.node:hover) .edge { opacity: .06; }
+.graph:has(.node:hover) .node { opacity: .28; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line);
+}
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.table-scroll { overflow-x: auto; }
+
+.pill {
+  display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.pill.SOURCE { color: var(--c-SOURCE); } .pill.STAGING { color: var(--c-STAGING); }
+.pill.CORE { color: var(--c-CORE); }     .pill.MART { color: var(--c-MART); }
+.pill.REPORT { color: var(--c-REPORT); }
+.pill.crit4 { color: var(--bad); } .pill.crit3 { color: var(--warn); }
+.pill.crit2 { color: var(--accent); } .pill.crit1 { color: var(--muted); }
+.pill.ok { color: var(--good); }
+.chip {
+  display: inline-block; font-size: 12px; padding: 1px 8px; margin: 2px 4px 2px 0; border-radius: 6px;
+  background: var(--track); color: var(--ink);
+}
+
+/* ---------- bars & meters ---------- */
+.bars { display: grid; gap: 10px; }
+.barrow { display: grid; grid-template-columns: 200px 1fr 90px; gap: 12px; align-items: center; font-size: 14px; }
+@media (max-width: 640px) { .barrow { grid-template-columns: 130px 1fr 70px; font-size: 13px; } }
+.bar { height: 14px; background: var(--track); border-radius: 7px; overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 7px; background: var(--warn); }
+.bar > span.edge { background: var(--bad); }
+.barrow .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.barrow .val b { color: var(--ink); }
+
+.meter { position: relative; height: 12px; min-width: 150px; background: var(--track); border-radius: 6px; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; width: var(--now); border-radius: 6px; background: var(--accent); }
+.meter .fill.low { background: var(--bad); } .meter .fill.mid { background: var(--warn); } .meter .fill.hi { background: var(--good); }
+.meter .tick { position: absolute; top: -4px; bottom: -4px; left: var(--target); width: 2px; background: var(--ink); opacity: .7; }
+
+/* ---------- radar ---------- */
+svg.radar { display: block; width: 100%; max-width: 520px; margin: 0 auto; height: auto; }
+.radar text { font: 12px system-ui, sans-serif; fill: var(--ink); }
+.radar .ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.radar .axis { stroke: var(--line); stroke-width: 1; }
+.radar .ringlbl { font-size: 10px; fill: var(--muted); }
+.radar .now { fill: rgba(37, 99, 235, .28); stroke: var(--accent); stroke-width: 2.4; }
+.radar .tgt { fill: none; stroke: var(--good); stroke-width: 2; stroke-dasharray: 6 4; }
+.keyline { display: flex; gap: 18px; justify-content: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.keyline i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--accent); margin-right: 6px; vertical-align: 3px; }
+.keyline i.t { border-top: 3px dashed var(--good); }
+
+/* ---------- roadmap ---------- */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.phase { border-top: 4px solid var(--accent); }
+.phase.p2 { border-top-color: var(--warn); } .phase.p3 { border-top-color: var(--good); }
+.phase .when { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.phase h3 { margin: 4px 0 8px; font-size: 17px; }
+.phase ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.phase li { margin: 6px 0; }
+.phase li b { color: var(--ink); }
+
+.waves { display: grid; gap: 10px; }
+.wave { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; }
+.wave .tag { font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 4px; text-transform: uppercase; letter-spacing: .05em; }
+
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+footer code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--track); padding: 1px 6px; border-radius: 5px; }

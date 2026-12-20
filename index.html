@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Lineage &amp; TOM Analysis</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lineage_hover.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Data governance · Retail bank case study</span>
+  <h1>Data Lineage &amp; TOM Analysis</h1>
+  <p class="lede">End-to-end lineage across 50 data assets, scored against a Target Operating Model.
+  Every number on this page comes from SQL queries over a metadata warehouse.</p>
+  <div class="stack"><span>Python</span><span>SQL (SQLite)</span><span>HTML</span><span>CSS</span><span>Generated 2026-12-20</span></div>
+</header>
+
+<div class="kpis"><div class="card kpi"><div class="label">Data assets</div><div class="value">50</div><div class="note">10 reports · 21 critical</div></div><div class="card kpi"><div class="label">Lineage edges</div><div class="value">72</div><div class="note">4 bypass a governed layer</div></div><div class="card kpi"><div class="label">Governance gaps</div><div class="value">157</div><div class="note">12 SLA breaches · 2 dead ends</div></div><div class="card kpi"><div class="label">Manual hand-offs</div><div class="value">2</div><div class="note">spreadsheet steps in the lineage</div></div><div class="card kpi"><div class="label">TOM maturity</div><div class="value">3.4 <small>/ 5</small></div><div class="note">target 4.3 on a 1-5 scale</div></div></div>
+
+<section>
+  <h2>Walkthrough video</h2>
+  <p class="sub">A 40-second tour of the analysis, rendered from the same results with Python.</p>
+  <div class="card"><video controls preload="metadata" src="../output/lineage_tom_walkthrough.mp4"></video></div>
+</section>
+
+<section>
+  <h2>Lineage map</h2>
+  <p class="sub"><b>Hover any node</b> to light up everything downstream of it. Dashed amber lines skip a governed layer
+  (for example a staging table feeding a report directly). The dot on each node shows how many governance gaps it has.</p>
+  <div class="card">
+    <div class="legend">
+      <span><i style="background:var(--c-SOURCE)"></i>Source</span>
+      <span><i style="background:var(--c-STAGING)"></i>Staging</span>
+      <span><i style="background:var(--c-CORE)"></i>Core</span>
+      <span><i style="background:var(--c-MART)"></i>Mart</span>
+      <span><i style="background:var(--c-REPORT)"></i>Report</span>
+      <span><i class="dash"></i>Layer-skipping edge</span>
+      <span><i style="background:var(--good);border-radius:50%"></i>0 gaps</span>
+      <span><i style="background:var(--warn);border-radius:50%"></i>1-2 gaps</span>
+      <span><i style="background:var(--bad);border-radius:50%"></i>3+ gaps</span>
+    </div>
+    <div class="graph-scroll"><svg class="graph" viewBox="0 0 1200 800" role="img" aria-label="Lineage graph of 50 data assets and 72 dependencies">
+<text class="colhead" x="100" y="30" text-anchor="middle" style="fill:#d97706">Sources</text>
+<text class="colsub" x="100" y="47" text-anchor="middle">8 assets</text>
+<text class="colhead" x="350" y="30" text-anchor="middle" style="fill:#0284c7">Staging</text>
+<text class="colsub" x="350" y="47" text-anchor="middle">10 assets</text>
+<text class="colhead" x="600" y="30" text-anchor="middle" style="fill:#6366f1">Core warehouse</text>
+<text class="colsub" x="600" y="47" text-anchor="middle">13 assets</text>
+<text class="colhead" x="850" y="30" text-anchor="middle" style="fill:#059669">Data marts</text>
+<text class="colsub" x="850" y="47" text-anchor="middle">9 assets</text>
+<text class="colhead" x="1100" y="30" text-anchor="middle" style="fill:#db2777">Reports</text>
+<text class="colsub" x="1100" y="47" text-anchor="middle">10 assets</text>
+<path class="edge de-SRC_CORE_BANKING" d="M184.0,134.4 C225.0,134.4 225.0,261.5 266.0,261.5"><title>SRC_CORE_BANKING -&gt; stg_accounts (copy)</title></path>
+<path class="edge de-SRC_CORE_BANKING" d="M184.0,134.4 C225.0,134.4 225.0,125.9 266.0,125.9"><title>SRC_CORE_BANKING -&gt; stg_branch_ref (copy)</title></path>
+<path class="edge de-SRC_CRM" d="M184.0,303.9 C225.0,303.9 225.0,329.3 266.0,329.3"><title>SRC_CRM -&gt; stg_customers (copy)</title></path>
+<path class="edge de-SRC_CARDS" d="M184.0,219.1 C225.0,219.1 225.0,193.7 266.0,193.7"><title>SRC_CARDS -&gt; stg_card_txn (copy)</title></path>
+<path class="edge de-SRC_LOAN_ORIG" d="M184.0,727.6 C225.0,727.6 225.0,668.3 266.0,668.3"><title>SRC_LOAN_ORIG -&gt; stg_loans (copy)</title></path>
+<path class="edge de-SRC_LOAN_ORIG" d="M184.0,727.6 C225.0,727.6 225.0,736.1 266.0,736.1"><title>SRC_LOAN_ORIG -&gt; stg_collateral (copy)</title></path>
+<path class="edge de-SRC_PAYMENTS" d="M184.0,388.6 C225.0,388.6 225.0,397.1 266.0,397.1"><title>SRC_PAYMENTS -&gt; stg_payments (copy)</title></path>
+<path class="edge de-SRC_GL" d="M184.0,642.9 C225.0,642.9 225.0,600.5 266.0,600.5"><title>SRC_GL -&gt; stg_gl_entries (copy)</title></path>
+<path class="edge de-SRC_KYC" d="M184.0,473.4 C225.0,473.4 225.0,464.9 266.0,464.9"><title>SRC_KYC -&gt; stg_kyc_checks (copy)</title></path>
+<path class="edge de-SRC_MARKET" d="M184.0,558.1 C225.0,558.1 225.0,532.7 266.0,532.7"><title>SRC_MARKET -&gt; stg_fx_rates (copy)</title></path>
+<path class="edge de-SRC_CRM de-stg_customers" d="M434.0,329.3 C475.0,329.3 475.0,326.7 516.0,326.7"><title>stg_customers -&gt; dim_customer (join)</title></path>
+<path class="edge de-SRC_CRM de-stg_customers" d="M434.0,329.3 C475.0,329.3 475.0,170.2 516.0,170.2"><title>stg_customers -&gt; dim_account (join)</title></path>
+<path class="edge de-SRC_KYC de-stg_kyc_checks" d="M434.0,464.9 C475.0,464.9 475.0,639.6 516.0,639.6"><title>stg_kyc_checks -&gt; kyc_risk_profile (aggregate)</title></path>
+<path class="edge de-SRC_KYC de-stg_kyc_checks" d="M434.0,464.9 C475.0,464.9 475.0,326.7 516.0,326.7"><title>stg_kyc_checks -&gt; dim_customer (join)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-stg_accounts" d="M434.0,261.5 C475.0,261.5 475.0,170.2 516.0,170.2"><title>stg_accounts -&gt; dim_account (clean)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-stg_accounts" d="M434.0,261.5 C475.0,261.5 475.0,431.0 516.0,431.0"><title>stg_accounts -&gt; dim_product (filter)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-stg_accounts" d="M434.0,261.5 C475.0,261.5 475.0,274.5 516.0,274.5"><title>stg_accounts -&gt; fact_transactions (join)</title></path>
+<path class="edge de-SRC_PAYMENTS de-stg_payments" d="M434.0,397.1 C475.0,397.1 475.0,274.5 516.0,274.5"><title>stg_payments -&gt; fact_transactions (join)</title></path>
+<path class="edge de-SRC_PAYMENTS de-stg_payments" d="M434.0,397.1 C475.0,397.1 475.0,378.8 516.0,378.8"><title>stg_payments -&gt; fact_payments (clean)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-stg_branch_ref" d="M434.0,125.9 C475.0,125.9 475.0,118.1 516.0,118.1"><title>stg_branch_ref -&gt; dim_branch (copy)</title></path>
+<path class="edge de-SRC_CARDS de-stg_card_txn" d="M434.0,193.7 C475.0,193.7 475.0,222.4 516.0,222.4"><title>stg_card_txn -&gt; fact_card_txn (clean)</title></path>
+<path class="edge de-SRC_LOAN_ORIG de-stg_loans" d="M434.0,668.3 C475.0,668.3 475.0,691.8 516.0,691.8"><title>stg_loans -&gt; fact_loan_balance (aggregate)</title></path>
+<path class="edge de-SRC_GL de-stg_gl_entries" d="M434.0,600.5 C475.0,600.5 475.0,535.3 516.0,535.3"><title>stg_gl_entries -&gt; fact_gl_balance (aggregate)</title></path>
+<path class="edge de-SRC_GL de-stg_gl_entries" d="M434.0,600.5 C475.0,600.5 475.0,587.5 516.0,587.5"><title>stg_gl_entries -&gt; ref_legacy_gl_map (aggregate)</title></path>
+<path class="edge de-SRC_LOAN_ORIG de-stg_collateral" d="M434.0,736.1 C475.0,736.1 475.0,743.9 516.0,743.9"><title>stg_collateral -&gt; dim_collateral (clean)</title></path>
+<path class="edge de-SRC_MARKET de-stg_fx_rates" d="M434.0,532.7 C475.0,532.7 475.0,483.2 516.0,483.2"><title>stg_fx_rates -&gt; ref_fx_rate (clean)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-stg_customers de-stg_kyc_checks de-dim_customer" d="M684.0,326.7 C725.0,326.7 725.0,280.3 766.0,280.3"><title>dim_customer -&gt; mart_customer_360 (join)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-stg_customers de-stg_kyc_checks de-dim_customer" d="M684.0,326.7 C725.0,326.7 725.0,732.3 766.0,732.3"><title>dim_customer -&gt; mart_credit_risk (join)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-stg_customers de-stg_kyc_checks de-dim_customer" d="M684.0,326.7 C725.0,326.7 725.0,355.7 766.0,355.7"><title>dim_customer -&gt; mart_fraud_signals (join)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-stg_customers de-stg_kyc_checks de-dim_customer" d="M684.0,326.7 C725.0,326.7 725.0,205.0 766.0,205.0"><title>dim_customer -&gt; mart_churn_features (join)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-stg_customers de-stg_kyc_checks de-dim_customer" d="M684.0,326.7 C725.0,326.7 725.0,431.0 766.0,431.0"><title>dim_customer -&gt; mart_legacy_segments (join)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_CRM de-stg_accounts de-stg_customers de-dim_account" d="M684.0,170.2 C725.0,170.2 725.0,280.3 766.0,280.3"><title>dim_account -&gt; mart_customer_360 (join)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_CRM de-stg_accounts de-stg_customers de-dim_account" d="M684.0,170.2 C725.0,170.2 725.0,129.7 766.0,129.7"><title>dim_account -&gt; mart_branch_perf (join)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_PAYMENTS de-stg_accounts de-stg_payments de-fact_transactions" d="M684.0,274.5 C725.0,274.5 725.0,280.3 766.0,280.3"><title>fact_transactions -&gt; mart_customer_360 (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_PAYMENTS de-stg_accounts de-stg_payments de-fact_transactions" d="M684.0,274.5 C725.0,274.5 725.0,581.7 766.0,581.7"><title>fact_transactions -&gt; mart_liquidity (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_PAYMENTS de-stg_accounts de-stg_payments de-fact_transactions" d="M684.0,274.5 C725.0,274.5 725.0,657.0 766.0,657.0"><title>fact_transactions -&gt; mart_regulatory (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_PAYMENTS de-stg_accounts de-stg_payments de-fact_transactions" d="M684.0,274.5 C725.0,274.5 725.0,129.7 766.0,129.7"><title>fact_transactions -&gt; mart_branch_perf (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_PAYMENTS de-stg_accounts de-stg_payments de-fact_transactions" d="M684.0,274.5 C725.0,274.5 725.0,205.0 766.0,205.0"><title>fact_transactions -&gt; mart_churn_features (aggregate)</title></path>
+<path class="edge de-SRC_CARDS de-stg_card_txn de-fact_card_txn" d="M684.0,222.4 C725.0,222.4 725.0,280.3 766.0,280.3"><title>fact_card_txn -&gt; mart_customer_360 (aggregate)</title></path>
+<path class="edge de-SRC_CARDS de-stg_card_txn de-fact_card_txn" d="M684.0,222.4 C725.0,222.4 725.0,355.7 766.0,355.7"><title>fact_card_txn -&gt; mart_fraud_signals (aggregate)</title></path>
+<path class="edge de-SRC_LOAN_ORIG de-stg_loans de-fact_loan_balance" d="M684.0,691.8 C725.0,691.8 725.0,732.3 766.0,732.3"><title>fact_loan_balance -&gt; mart_credit_risk (aggregate)</title></path>
+<path class="edge de-SRC_LOAN_ORIG de-stg_loans de-fact_loan_balance" d="M684.0,691.8 C725.0,691.8 725.0,657.0 766.0,657.0"><title>fact_loan_balance -&gt; mart_regulatory (aggregate)</title></path>
+<path class="edge de-SRC_LOAN_ORIG de-stg_collateral de-dim_collateral" d="M684.0,743.9 C725.0,743.9 725.0,732.3 766.0,732.3"><title>dim_collateral -&gt; mart_credit_risk (join)</title></path>
+<path class="edge de-SRC_PAYMENTS de-stg_payments de-fact_payments" d="M684.0,378.8 C725.0,378.8 725.0,581.7 766.0,581.7"><title>fact_payments -&gt; mart_liquidity (aggregate)</title></path>
+<path class="edge de-SRC_PAYMENTS de-stg_payments de-fact_payments" d="M684.0,378.8 C725.0,378.8 725.0,355.7 766.0,355.7"><title>fact_payments -&gt; mart_fraud_signals (aggregate)</title></path>
+<path class="edge de-SRC_MARKET de-stg_fx_rates de-ref_fx_rate" d="M684.0,483.2 C725.0,483.2 725.0,581.7 766.0,581.7"><title>ref_fx_rate -&gt; mart_liquidity (join)</title></path>
+<path class="edge de-SRC_MARKET de-stg_fx_rates de-ref_fx_rate" d="M684.0,483.2 C725.0,483.2 725.0,506.3 766.0,506.3"><title>ref_fx_rate -&gt; mart_finance_pnl (join)</title></path>
+<path class="edge de-SRC_GL de-stg_gl_entries de-fact_gl_balance" d="M684.0,535.3 C725.0,535.3 725.0,581.7 766.0,581.7"><title>fact_gl_balance -&gt; mart_liquidity (aggregate)</title></path>
+<path class="edge de-SRC_GL de-stg_gl_entries de-fact_gl_balance" d="M684.0,535.3 C725.0,535.3 725.0,506.3 766.0,506.3"><title>fact_gl_balance -&gt; mart_finance_pnl (aggregate)</title></path>
+<path class="edge de-SRC_GL de-stg_gl_entries de-fact_gl_balance" d="M684.0,535.3 C725.0,535.3 725.0,657.0 766.0,657.0"><title>fact_gl_balance -&gt; mart_regulatory (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-stg_accounts de-dim_product" d="M684.0,431.0 C725.0,431.0 725.0,506.3 766.0,506.3"><title>dim_product -&gt; mart_finance_pnl (join)</title></path>
+<path class="edge de-SRC_KYC de-stg_kyc_checks de-kyc_risk_profile" d="M684.0,639.6 C725.0,639.6 725.0,657.0 766.0,657.0"><title>kyc_risk_profile -&gt; mart_regulatory (join)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-stg_branch_ref de-dim_branch" d="M684.0,118.1 C725.0,118.1 725.0,129.7 766.0,129.7"><title>dim_branch -&gt; mart_branch_perf (join)</title></path>
+<path class="edge de-SRC_CARDS de-SRC_CORE_BANKING de-SRC_CRM de-SRC_KYC de-SRC_PAYMENTS de-stg_accounts de-stg_card_txn de-stg_customers de-stg_kyc_checks de-stg_payments de-dim_account de-dim_customer de-fact_card_txn de-fact_transactions de-mart_customer_360" d="M934.0,280.3 C975.0,280.3 975.0,397.1 1016.0,397.1"><title>mart_customer_360 -&gt; rpt_exec_dashboard (aggregate)</title></path>
+<path class="edge de-SRC_CARDS de-SRC_CORE_BANKING de-SRC_CRM de-SRC_KYC de-SRC_PAYMENTS de-stg_accounts de-stg_card_txn de-stg_customers de-stg_kyc_checks de-stg_payments de-dim_account de-dim_customer de-fact_card_txn de-fact_transactions de-mart_customer_360" d="M934.0,280.3 C975.0,280.3 975.0,193.7 1016.0,193.7"><title>mart_customer_360 -&gt; rpt_customer_churn (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_MARKET de-stg_accounts de-stg_fx_rates de-stg_gl_entries de-dim_product de-fact_gl_balance de-ref_fx_rate de-mart_finance_pnl" d="M934.0,506.3 C975.0,506.3 975.0,397.1 1016.0,397.1"><title>mart_finance_pnl -&gt; rpt_exec_dashboard (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_MARKET de-stg_accounts de-stg_fx_rates de-stg_gl_entries de-dim_product de-fact_gl_balance de-ref_fx_rate de-mart_finance_pnl" d="M934.0,506.3 C975.0,506.3 975.0,532.7 1016.0,532.7"><title>mart_finance_pnl -&gt; rpt_monthly_pnl (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_MARKET de-SRC_PAYMENTS de-stg_accounts de-stg_fx_rates de-stg_gl_entries de-stg_payments de-fact_gl_balance de-fact_payments de-fact_transactions de-ref_fx_rate de-mart_liquidity" d="M934.0,581.7 C975.0,581.7 975.0,397.1 1016.0,397.1"><title>mart_liquidity -&gt; rpt_exec_dashboard (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_MARKET de-SRC_PAYMENTS de-stg_accounts de-stg_fx_rates de-stg_gl_entries de-stg_payments de-fact_gl_balance de-fact_payments de-fact_transactions de-ref_fx_rate de-mart_liquidity" d="M934.0,581.7 C975.0,581.7 975.0,600.5 1016.0,600.5"><title>mart_liquidity -&gt; rpt_liquidity_coverage (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_MARKET de-SRC_PAYMENTS de-stg_accounts de-stg_fx_rates de-stg_gl_entries de-stg_payments de-fact_gl_balance de-fact_payments de-fact_transactions de-ref_fx_rate de-mart_liquidity" d="M934.0,581.7 C975.0,581.7 975.0,668.3 1016.0,668.3"><title>mart_liquidity -&gt; rpt_basel_capital (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_KYC de-SRC_LOAN_ORIG de-SRC_PAYMENTS de-stg_accounts de-stg_gl_entries de-stg_kyc_checks de-stg_loans de-stg_payments de-fact_gl_balance de-fact_loan_balance de-fact_transactions de-kyc_risk_profile de-mart_regulatory" d="M934.0,657.0 C975.0,657.0 975.0,668.3 1016.0,668.3"><title>mart_regulatory -&gt; rpt_basel_capital (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_GL de-SRC_KYC de-SRC_LOAN_ORIG de-SRC_PAYMENTS de-stg_accounts de-stg_gl_entries de-stg_kyc_checks de-stg_loans de-stg_payments de-fact_gl_balance de-fact_loan_balance de-fact_transactions de-kyc_risk_profile de-mart_regulatory" d="M934.0,657.0 C975.0,657.0 975.0,464.9 1016.0,464.9"><title>mart_regulatory -&gt; rpt_aml_monitoring (aggregate)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-SRC_LOAN_ORIG de-stg_collateral de-stg_customers de-stg_kyc_checks de-stg_loans de-dim_collateral de-dim_customer de-fact_loan_balance de-mart_credit_risk" d="M934.0,732.3 C975.0,732.3 975.0,668.3 1016.0,668.3"><title>mart_credit_risk -&gt; rpt_basel_capital (aggregate)</title></path>
+<path class="edge de-SRC_CRM de-SRC_KYC de-SRC_LOAN_ORIG de-stg_collateral de-stg_customers de-stg_kyc_checks de-stg_loans de-dim_collateral de-dim_customer de-fact_loan_balance de-mart_credit_risk" d="M934.0,732.3 C975.0,732.3 975.0,736.1 1016.0,736.1"><title>mart_credit_risk -&gt; rpt_credit_portfolio (aggregate)</title></path>
+<path class="edge de-SRC_CARDS de-SRC_CRM de-SRC_KYC de-SRC_PAYMENTS de-stg_card_txn de-stg_customers de-stg_kyc_checks de-stg_payments de-dim_customer de-fact_card_txn de-fact_payments de-mart_fraud_signals" d="M934.0,355.7 C975.0,355.7 975.0,464.9 1016.0,464.9"><title>mart_fraud_signals -&gt; rpt_aml_monitoring (aggregate)</title></path>
+<path class="edge de-SRC_CARDS de-SRC_CRM de-SRC_KYC de-SRC_PAYMENTS de-stg_card_txn de-stg_customers de-stg_kyc_checks de-stg_payments de-dim_customer de-fact_card_txn de-fact_payments de-mart_fraud_signals" d="M934.0,355.7 C975.0,355.7 975.0,329.3 1016.0,329.3"><title>mart_fraud_signals -&gt; rpt_fraud_ops (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_CRM de-SRC_KYC de-SRC_PAYMENTS de-stg_accounts de-stg_customers de-stg_kyc_checks de-stg_payments de-dim_customer de-fact_transactions de-mart_churn_features" d="M934.0,205.0 C975.0,205.0 975.0,193.7 1016.0,193.7"><title>mart_churn_features -&gt; rpt_customer_churn (aggregate)</title></path>
+<path class="edge de-SRC_CORE_BANKING de-SRC_CRM de-SRC_PAYMENTS de-stg_accounts de-stg_branch_ref de-stg_customers de-stg_payments de-dim_account de-dim_branch de-fact_transactions de-mart_branch_perf" d="M934.0,129.7 C975.0,129.7 975.0,125.9 1016.0,125.9"><title>mart_branch_perf -&gt; rpt_branch_scorecard (aggregate)</title></path>
+<path class="edge skip de-SRC_MARKET de-stg_fx_rates" d="M434.0,532.7 C725.0,532.7 725.0,532.7 1016.0,532.7"><title>stg_fx_rates -&gt; rpt_monthly_pnl (manual_spreadsheet)</title></path>
+<path class="edge skip de-SRC_CRM de-stg_customers" d="M434.0,329.3 C725.0,329.3 725.0,261.5 1016.0,261.5"><title>stg_customers -&gt; rpt_marketing_campaign (manual_spreadsheet)</title></path>
+<path class="edge skip de-SRC_LOAN_ORIG de-stg_loans de-fact_loan_balance" d="M684.0,691.8 C850.0,691.8 850.0,736.1 1016.0,736.1"><title>fact_loan_balance -&gt; rpt_credit_portfolio (join)</title></path>
+<path class="edge skip de-SRC_CORE_BANKING de-stg_accounts" d="M434.0,261.5 C600.0,261.5 600.0,129.7 766.0,129.7"><title>stg_accounts -&gt; mart_branch_perf (join)</title></path>
+<g class="node l-SOURCE n-SRC_CARDS dn-SRC_CARDS"><title>SRC_CARDS
+Sources · Cards · High
+Owner: Payments Engineering  |  Steward: S. Iyer
+Governance gaps: 1</title><rect class="plate" x="16.0" y="207.1" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="207.1" width="168" height="24" rx="6"/><circle class="dot g1" cx="28.0" cy="219.1" r="4.2"/><text x="39.0" y="222.8">SRC_CARDS</text></g>
+<g class="node l-SOURCE n-SRC_CORE_BANKING dn-SRC_CORE_BANKING"><title>SRC_CORE_BANKING
+Sources · Accounts · Critical
+Owner: Retail Data Office  |  Steward: A. Kulkarni
+Governance gaps: 0</title><rect class="plate" x="16.0" y="122.4" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="122.4" width="168" height="24" rx="6"/><circle class="dot g0" cx="28.0" cy="134.4" r="4.2"/><text x="39.0" y="138.1">SRC_CORE_BANKING</text></g>
+<g class="node l-SOURCE n-SRC_CRM dn-SRC_CRM"><title>SRC_CRM
+Sources · Customer · High
+Owner: Customer Insights  |  Steward: R. Mehta
+Governance gaps: 0</title><rect class="plate" x="16.0" y="291.9" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="291.9" width="168" height="24" rx="6"/><circle class="dot g0" cx="28.0" cy="303.9" r="4.2"/><text x="39.0" y="307.6">SRC_CRM</text></g>
+<g class="node l-SOURCE n-SRC_GL dn-SRC_GL"><title>SRC_GL
+Sources · Finance · Critical
+Owner: Finance Systems  |  Steward: NONE
+Governance gaps: 2</title><rect class="plate" x="16.0" y="630.9" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="630.9" width="168" height="24" rx="6"/><circle class="dot g1" cx="28.0" cy="642.9" r="4.2"/><text x="39.0" y="646.6">SRC_GL</text></g>
+<g class="node l-SOURCE n-SRC_KYC dn-SRC_KYC"><title>SRC_KYC
+Sources · Compliance · Critical
+Owner: Compliance Technology  |  Steward: M. Shah
+Governance gaps: 1</title><rect class="plate" x="16.0" y="461.4" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="461.4" width="168" height="24" rx="6"/><circle class="dot g1" cx="28.0" cy="473.4" r="4.2"/><text x="39.0" y="477.1">SRC_KYC</text></g>
+<g class="node l-SOURCE n-SRC_LOAN_ORIG dn-SRC_LOAN_ORIG"><title>SRC_LOAN_ORIG
+Sources · Lending · High
+Owner: NONE  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="16.0" y="715.6" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="715.6" width="168" height="24" rx="6"/><circle class="dot g2" cx="28.0" cy="727.6" r="4.2"/><text x="39.0" y="731.3">SRC_LOAN_ORIG</text></g>
+<g class="node l-SOURCE n-SRC_MARKET dn-SRC_MARKET"><title>SRC_MARKET
+Sources · Risk · Medium
+Owner: Risk Analytics  |  Steward: NONE
+Governance gaps: 1</title><rect class="plate" x="16.0" y="546.1" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="546.1" width="168" height="24" rx="6"/><circle class="dot g1" cx="28.0" cy="558.1" r="4.2"/><text x="39.0" y="561.8">SRC_MARKET</text></g>
+<g class="node l-SOURCE n-SRC_PAYMENTS dn-SRC_PAYMENTS"><title>SRC_PAYMENTS
+Sources · Payments · Critical
+Owner: Payments Engineering  |  Steward: N. Rao
+Governance gaps: 2</title><rect class="plate" x="16.0" y="376.6" width="168" height="24" rx="6"/><rect class="box" x="16.0" y="376.6" width="168" height="24" rx="6"/><circle class="dot g1" cx="28.0" cy="388.6" r="4.2"/><text x="39.0" y="392.3">SRC_PAYMENTS</text></g>
+<g class="node l-STAGING n-stg_accounts dn-SRC_CORE_BANKING dn-stg_accounts"><title>stg_accounts
+Staging · Accounts · High
+Owner: NONE  |  Steward: NONE
+Governance gaps: 6</title><rect class="plate" x="266.0" y="249.5" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="249.5" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="261.5" r="4.2"/><text x="289.0" y="265.2">stg_accounts</text></g>
+<g class="node l-STAGING n-stg_branch_ref dn-SRC_CORE_BANKING dn-stg_branch_ref"><title>stg_branch_ref
+Staging · Accounts · Low
+Owner: Retail Data Office  |  Steward: NONE
+Governance gaps: 5</title><rect class="plate" x="266.0" y="113.9" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="113.9" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="125.9" r="4.2"/><text x="289.0" y="129.6">stg_branch_ref</text></g>
+<g class="node l-STAGING n-stg_card_txn dn-SRC_CARDS dn-stg_card_txn"><title>stg_card_txn
+Staging · Cards · High
+Owner: NONE  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="266.0" y="181.7" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="181.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="193.7" r="4.2"/><text x="289.0" y="197.4">stg_card_txn</text></g>
+<g class="node l-STAGING n-stg_collateral dn-SRC_LOAN_ORIG dn-stg_collateral"><title>stg_collateral
+Staging · Lending · Medium
+Owner: Credit Data Office  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="266.0" y="724.1" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="724.1" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="736.1" r="4.2"/><text x="289.0" y="739.8">stg_collateral</text></g>
+<g class="node l-STAGING n-stg_customers dn-SRC_CRM dn-stg_customers"><title>stg_customers
+Staging · Customer · High
+Owner: Customer Insights  |  Steward: R. Mehta
+Governance gaps: 2</title><rect class="plate" x="266.0" y="317.3" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="317.3" width="168" height="24" rx="6"/><circle class="dot g1" cx="278.0" cy="329.3" r="4.2"/><text x="289.0" y="333.0">stg_customers</text></g>
+<g class="node l-STAGING n-stg_fx_rates dn-SRC_MARKET dn-stg_fx_rates"><title>stg_fx_rates
+Staging · Risk · Medium
+Owner: Risk Analytics  |  Steward: K. Patil
+Governance gaps: 2</title><rect class="plate" x="266.0" y="520.7" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="520.7" width="168" height="24" rx="6"/><circle class="dot g1" cx="278.0" cy="532.7" r="4.2"/><text x="289.0" y="536.4">stg_fx_rates</text></g>
+<g class="node l-STAGING n-stg_gl_entries dn-SRC_GL dn-stg_gl_entries"><title>stg_gl_entries
+Staging · Finance · High
+Owner: NONE  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="266.0" y="588.5" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="588.5" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="600.5" r="4.2"/><text x="289.0" y="604.2">stg_gl_entries</text></g>
+<g class="node l-STAGING n-stg_kyc_checks dn-SRC_KYC dn-stg_kyc_checks"><title>stg_kyc_checks
+Staging · Compliance · High
+Owner: Compliance Technology  |  Steward: NONE
+Governance gaps: 3</title><rect class="plate" x="266.0" y="452.9" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="452.9" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="464.9" r="4.2"/><text x="289.0" y="468.6">stg_kyc_checks</text></g>
+<g class="node l-STAGING n-stg_loans dn-SRC_LOAN_ORIG dn-stg_loans"><title>stg_loans
+Staging · Lending · High
+Owner: NONE  |  Steward: NONE
+Governance gaps: 5</title><rect class="plate" x="266.0" y="656.3" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="656.3" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="668.3" r="4.2"/><text x="289.0" y="672.0">stg_loans</text></g>
+<g class="node l-STAGING n-stg_payments dn-SRC_PAYMENTS dn-stg_payments"><title>stg_payments
+Staging · Payments · High
+Owner: Payments Engineering  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="266.0" y="385.1" width="168" height="24" rx="6"/><rect class="box" x="266.0" y="385.1" width="168" height="24" rx="6"/><circle class="dot g2" cx="278.0" cy="397.1" r="4.2"/><text x="289.0" y="400.8">stg_payments</text></g>
+<g class="node l-CORE n-dim_account dn-SRC_CORE_BANKING dn-SRC_CRM dn-stg_accounts dn-stg_customers dn-dim_account"><title>dim_account
+Core warehouse · Accounts · Critical
+Owner: Retail Data Office  |  Steward: A. Kulkarni
+Governance gaps: 1</title><rect class="plate" x="516.0" y="158.2" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="158.2" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="170.2" r="4.2"/><text x="539.0" y="173.9">dim_account</text></g>
+<g class="node l-CORE n-dim_branch dn-SRC_CORE_BANKING dn-stg_branch_ref dn-dim_branch"><title>dim_branch
+Core warehouse · Accounts · Medium
+Owner: Retail Data Office  |  Steward: A. Kulkarni
+Governance gaps: 1</title><rect class="plate" x="516.0" y="106.1" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="106.1" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="118.1" r="4.2"/><text x="539.0" y="121.8">dim_branch</text></g>
+<g class="node l-CORE n-dim_collateral dn-SRC_LOAN_ORIG dn-stg_collateral dn-dim_collateral"><title>dim_collateral
+Core warehouse · Lending · Medium
+Owner: NONE  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="516.0" y="731.9" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="731.9" width="168" height="24" rx="6"/><circle class="dot g2" cx="528.0" cy="743.9" r="4.2"/><text x="539.0" y="747.6">dim_collateral</text></g>
+<g class="node l-CORE n-dim_customer dn-SRC_CRM dn-SRC_KYC dn-stg_customers dn-stg_kyc_checks dn-dim_customer"><title>dim_customer
+Core warehouse · Customer · Critical
+Owner: NONE  |  Steward: NONE
+Governance gaps: 3</title><rect class="plate" x="516.0" y="314.7" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="314.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="528.0" cy="326.7" r="4.2"/><text x="539.0" y="330.4">dim_customer</text></g>
+<g class="node l-CORE n-dim_product dn-SRC_CORE_BANKING dn-stg_accounts dn-dim_product"><title>dim_product
+Core warehouse · Accounts · Medium
+Owner: Retail Data Office  |  Steward: A. Kulkarni
+Governance gaps: 1</title><rect class="plate" x="516.0" y="419.0" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="419.0" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="431.0" r="4.2"/><text x="539.0" y="434.7">dim_product</text></g>
+<g class="node l-CORE n-fact_card_txn dn-SRC_CARDS dn-stg_card_txn dn-fact_card_txn"><title>fact_card_txn
+Core warehouse · Cards · High
+Owner: NONE  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="516.0" y="210.4" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="210.4" width="168" height="24" rx="6"/><circle class="dot g2" cx="528.0" cy="222.4" r="4.2"/><text x="539.0" y="226.1">fact_card_txn</text></g>
+<g class="node l-CORE n-fact_gl_balance dn-SRC_GL dn-stg_gl_entries dn-fact_gl_balance"><title>fact_gl_balance
+Core warehouse · Finance · Critical
+Owner: Finance Systems  |  Steward: NONE
+Governance gaps: 1</title><rect class="plate" x="516.0" y="523.3" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="523.3" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="535.3" r="4.2"/><text x="539.0" y="539.0">fact_gl_balance</text></g>
+<g class="node l-CORE n-fact_loan_balance dn-SRC_LOAN_ORIG dn-stg_loans dn-fact_loan_balance"><title>fact_loan_balance
+Core warehouse · Lending · Critical
+Owner: Credit Data Office  |  Steward: P. Deshmukh
+Governance gaps: 3</title><rect class="plate" x="516.0" y="679.8" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="679.8" width="168" height="24" rx="6"/><circle class="dot g2" cx="528.0" cy="691.8" r="4.2"/><text x="539.0" y="695.5">fact_loan_balance</text></g>
+<g class="node l-CORE n-fact_payments dn-SRC_PAYMENTS dn-stg_payments dn-fact_payments"><title>fact_payments
+Core warehouse · Payments · Critical
+Owner: Payments Engineering  |  Steward: NONE
+Governance gaps: 2</title><rect class="plate" x="516.0" y="366.8" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="366.8" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="378.8" r="4.2"/><text x="539.0" y="382.5">fact_payments</text></g>
+<g class="node l-CORE n-fact_transactions dn-SRC_CORE_BANKING dn-SRC_PAYMENTS dn-stg_accounts dn-stg_payments dn-fact_transactions"><title>fact_transactions
+Core warehouse · Accounts · Critical
+Owner: Retail Data Office  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="516.0" y="262.5" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="262.5" width="168" height="24" rx="6"/><circle class="dot g2" cx="528.0" cy="274.5" r="4.2"/><text x="539.0" y="278.2">fact_transactions</text></g>
+<g class="node l-CORE n-kyc_risk_profile dn-SRC_KYC dn-stg_kyc_checks dn-kyc_risk_profile"><title>kyc_risk_profile
+Core warehouse · Compliance · Critical
+Owner: Compliance Technology  |  Steward: NONE
+Governance gaps: 2</title><rect class="plate" x="516.0" y="627.6" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="627.6" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="639.6" r="4.2"/><text x="539.0" y="643.3">kyc_risk_profile</text></g>
+<g class="node l-CORE n-ref_fx_rate dn-SRC_MARKET dn-stg_fx_rates dn-ref_fx_rate"><title>ref_fx_rate
+Core warehouse · Risk · High
+Owner: Risk Analytics  |  Steward: K. Patil
+Governance gaps: 2</title><rect class="plate" x="516.0" y="471.2" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="471.2" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="483.2" r="4.2"/><text x="539.0" y="486.9">ref_fx_rate</text></g>
+<g class="node l-CORE n-ref_legacy_gl_map dn-SRC_GL dn-stg_gl_entries dn-ref_legacy_gl_map"><title>ref_legacy_gl_map
+Core warehouse · Finance · Low
+Owner: Finance Systems  |  Steward: V. Joshi
+Governance gaps: 1</title><rect class="plate" x="516.0" y="575.5" width="168" height="24" rx="6"/><rect class="box" x="516.0" y="575.5" width="168" height="24" rx="6"/><circle class="dot g1" cx="528.0" cy="587.5" r="4.2"/><text x="539.0" y="591.2">ref_legacy_gl_map</text></g>
+<g class="node l-MART n-mart_branch_perf dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_PAYMENTS dn-stg_accounts dn-stg_branch_ref dn-stg_customers dn-stg_payments dn-dim_account dn-dim_branch dn-fact_transactions dn-mart_branch_perf"><title>mart_branch_perf
+Data marts · Accounts · Medium
+Owner: Retail Data Office  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="766.0" y="117.7" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="117.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="778.0" cy="129.7" r="4.2"/><text x="789.0" y="133.4">mart_branch_perf</text></g>
+<g class="node l-MART n-mart_churn_features dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_KYC dn-SRC_PAYMENTS dn-stg_accounts dn-stg_customers dn-stg_kyc_checks dn-stg_payments dn-dim_customer dn-fact_transactions dn-mart_churn_features"><title>mart_churn_features
+Data marts · Customer · Medium
+Owner: Customer Insights  |  Steward: NONE
+Governance gaps: 2</title><rect class="plate" x="766.0" y="193.0" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="193.0" width="168" height="24" rx="6"/><circle class="dot g1" cx="778.0" cy="205.0" r="4.2"/><text x="789.0" y="208.7">mart_churn_features</text></g>
+<g class="node l-MART n-mart_credit_risk dn-SRC_CRM dn-SRC_KYC dn-SRC_LOAN_ORIG dn-stg_collateral dn-stg_customers dn-stg_kyc_checks dn-stg_loans dn-dim_collateral dn-dim_customer dn-fact_loan_balance dn-mart_credit_risk"><title>mart_credit_risk
+Data marts · Risk · Critical
+Owner: NONE  |  Steward: NONE
+Governance gaps: 5</title><rect class="plate" x="766.0" y="720.3" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="720.3" width="168" height="24" rx="6"/><circle class="dot g2" cx="778.0" cy="732.3" r="4.2"/><text x="789.0" y="736.0">mart_credit_risk</text></g>
+<g class="node l-MART n-mart_customer_360 dn-SRC_CARDS dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_KYC dn-SRC_PAYMENTS dn-stg_accounts dn-stg_card_txn dn-stg_customers dn-stg_kyc_checks dn-stg_payments dn-dim_account dn-dim_customer dn-fact_card_txn dn-fact_transactions dn-mart_customer_360"><title>mart_customer_360
+Data marts · Customer · Critical
+Owner: Customer Insights  |  Steward: NONE
+Governance gaps: 2</title><rect class="plate" x="766.0" y="268.3" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="268.3" width="168" height="24" rx="6"/><circle class="dot g1" cx="778.0" cy="280.3" r="4.2"/><text x="789.0" y="284.0">mart_customer_360</text></g>
+<g class="node l-MART n-mart_finance_pnl dn-SRC_CORE_BANKING dn-SRC_GL dn-SRC_MARKET dn-stg_accounts dn-stg_fx_rates dn-stg_gl_entries dn-dim_product dn-fact_gl_balance dn-ref_fx_rate dn-mart_finance_pnl"><title>mart_finance_pnl
+Data marts · Finance · Critical
+Owner: Finance Systems  |  Steward: V. Joshi
+Governance gaps: 1</title><rect class="plate" x="766.0" y="494.3" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="494.3" width="168" height="24" rx="6"/><circle class="dot g1" cx="778.0" cy="506.3" r="4.2"/><text x="789.0" y="510.0">mart_finance_pnl</text></g>
+<g class="node l-MART n-mart_fraud_signals dn-SRC_CARDS dn-SRC_CRM dn-SRC_KYC dn-SRC_PAYMENTS dn-stg_card_txn dn-stg_customers dn-stg_kyc_checks dn-stg_payments dn-dim_customer dn-fact_card_txn dn-fact_payments dn-mart_fraud_signals"><title>mart_fraud_signals
+Data marts · Cards · High
+Owner: Payments Engineering  |  Steward: S. Iyer
+Governance gaps: 3</title><rect class="plate" x="766.0" y="343.7" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="343.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="778.0" cy="355.7" r="4.2"/><text x="789.0" y="359.4">mart_fraud_signals</text></g>
+<g class="node l-MART n-mart_legacy_segments dn-SRC_CRM dn-SRC_KYC dn-stg_customers dn-stg_kyc_checks dn-dim_customer dn-mart_legacy_segments"><title>mart_legacy_segments
+Data marts · Customer · Low
+Owner: NONE  |  Steward: NONE
+Governance gaps: 3</title><rect class="plate" x="766.0" y="419.0" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="419.0" width="168" height="24" rx="6"/><circle class="dot g2" cx="778.0" cy="431.0" r="4.2"/><text x="789.0" y="434.7">mart_legacy_segments</text></g>
+<g class="node l-MART n-mart_liquidity dn-SRC_CORE_BANKING dn-SRC_GL dn-SRC_MARKET dn-SRC_PAYMENTS dn-stg_accounts dn-stg_fx_rates dn-stg_gl_entries dn-stg_payments dn-fact_gl_balance dn-fact_payments dn-fact_transactions dn-ref_fx_rate dn-mart_liquidity"><title>mart_liquidity
+Data marts · Risk · Critical
+Owner: NONE  |  Steward: NONE
+Governance gaps: 3</title><rect class="plate" x="766.0" y="569.7" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="569.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="778.0" cy="581.7" r="4.2"/><text x="789.0" y="585.4">mart_liquidity</text></g>
+<g class="node l-MART n-mart_regulatory dn-SRC_CORE_BANKING dn-SRC_GL dn-SRC_KYC dn-SRC_LOAN_ORIG dn-SRC_PAYMENTS dn-stg_accounts dn-stg_gl_entries dn-stg_kyc_checks dn-stg_loans dn-stg_payments dn-fact_gl_balance dn-fact_loan_balance dn-fact_transactions dn-kyc_risk_profile dn-mart_regulatory"><title>mart_regulatory
+Data marts · Compliance · Critical
+Owner: NONE  |  Steward: NONE
+Governance gaps: 7</title><rect class="plate" x="766.0" y="645.0" width="168" height="24" rx="6"/><rect class="box" x="766.0" y="645.0" width="168" height="24" rx="6"/><circle class="dot g2" cx="778.0" cy="657.0" r="4.2"/><text x="789.0" y="660.7">mart_regulatory</text></g>
+<g class="node l-REPORT n-rpt_aml_monitoring dn-SRC_CARDS dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_GL dn-SRC_KYC dn-SRC_LOAN_ORIG dn-SRC_PAYMENTS dn-stg_accounts dn-stg_card_txn dn-stg_customers dn-stg_gl_entries dn-stg_kyc_checks dn-stg_loans dn-stg_payments dn-dim_customer dn-fact_card_txn dn-fact_gl_balance dn-fact_loan_balance dn-fact_payments dn-fact_transactions dn-kyc_risk_profile dn-mart_fraud_signals dn-mart_regulatory dn-rpt_aml_monitoring"><title>rpt_aml_monitoring
+Reports · Compliance · Critical
+Owner: Compliance Technology  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="1016.0" y="452.9" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="452.9" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="464.9" r="4.2"/><text x="1039.0" y="468.6">rpt_aml_monitoring</text></g>
+<g class="node l-REPORT n-rpt_basel_capital dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_GL dn-SRC_KYC dn-SRC_LOAN_ORIG dn-SRC_MARKET dn-SRC_PAYMENTS dn-stg_accounts dn-stg_collateral dn-stg_customers dn-stg_fx_rates dn-stg_gl_entries dn-stg_kyc_checks dn-stg_loans dn-stg_payments dn-dim_collateral dn-dim_customer dn-fact_gl_balance dn-fact_loan_balance dn-fact_payments dn-fact_transactions dn-kyc_risk_profile dn-ref_fx_rate dn-mart_credit_risk dn-mart_liquidity dn-mart_regulatory dn-rpt_basel_capital"><title>rpt_basel_capital
+Reports · Risk · Critical
+Owner: NONE  |  Steward: NONE
+Governance gaps: 6</title><rect class="plate" x="1016.0" y="656.3" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="656.3" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="668.3" r="4.2"/><text x="1039.0" y="672.0">rpt_basel_capital</text></g>
+<g class="node l-REPORT n-rpt_branch_scorecard dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_PAYMENTS dn-stg_accounts dn-stg_branch_ref dn-stg_customers dn-stg_payments dn-dim_account dn-dim_branch dn-fact_transactions dn-mart_branch_perf dn-rpt_branch_scorecard"><title>rpt_branch_scorecard
+Reports · Accounts · Medium
+Owner: NONE  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="1016.0" y="113.9" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="113.9" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="125.9" r="4.2"/><text x="1039.0" y="129.6">rpt_branch_scorecard</text></g>
+<g class="node l-REPORT n-rpt_credit_portfolio dn-SRC_CRM dn-SRC_KYC dn-SRC_LOAN_ORIG dn-stg_collateral dn-stg_customers dn-stg_kyc_checks dn-stg_loans dn-dim_collateral dn-dim_customer dn-fact_loan_balance dn-mart_credit_risk dn-rpt_credit_portfolio"><title>rpt_credit_portfolio
+Reports · Lending · High
+Owner: Credit Data Office  |  Steward: NONE
+Governance gaps: 5</title><rect class="plate" x="1016.0" y="724.1" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="724.1" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="736.1" r="4.2"/><text x="1039.0" y="739.8">rpt_credit_portfolio</text></g>
+<g class="node l-REPORT n-rpt_customer_churn dn-SRC_CARDS dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_KYC dn-SRC_PAYMENTS dn-stg_accounts dn-stg_card_txn dn-stg_customers dn-stg_kyc_checks dn-stg_payments dn-dim_account dn-dim_customer dn-fact_card_txn dn-fact_transactions dn-mart_churn_features dn-mart_customer_360 dn-rpt_customer_churn"><title>rpt_customer_churn
+Reports · Customer · Medium
+Owner: NONE  |  Steward: NONE
+Governance gaps: 5</title><rect class="plate" x="1016.0" y="181.7" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="181.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="193.7" r="4.2"/><text x="1039.0" y="197.4">rpt_customer_churn</text></g>
+<g class="node l-REPORT n-rpt_exec_dashboard dn-SRC_CARDS dn-SRC_CORE_BANKING dn-SRC_CRM dn-SRC_GL dn-SRC_KYC dn-SRC_MARKET dn-SRC_PAYMENTS dn-stg_accounts dn-stg_card_txn dn-stg_customers dn-stg_fx_rates dn-stg_gl_entries dn-stg_kyc_checks dn-stg_payments dn-dim_account dn-dim_customer dn-dim_product dn-fact_card_txn dn-fact_gl_balance dn-fact_payments dn-fact_transactions dn-ref_fx_rate dn-mart_customer_360 dn-mart_finance_pnl dn-mart_liquidity dn-rpt_exec_dashboard"><title>rpt_exec_dashboard
+Reports · Finance · Critical
+Owner: Finance Systems  |  Steward: NONE
+Governance gaps: 4</title><rect class="plate" x="1016.0" y="385.1" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="385.1" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="397.1" r="4.2"/><text x="1039.0" y="400.8">rpt_exec_dashboard</text></g>
+<g class="node l-REPORT n-rpt_fraud_ops dn-SRC_CARDS dn-SRC_CRM dn-SRC_KYC dn-SRC_PAYMENTS dn-stg_card_txn dn-stg_customers dn-stg_kyc_checks dn-stg_payments dn-dim_customer dn-fact_card_txn dn-fact_payments dn-mart_fraud_signals dn-rpt_fraud_ops"><title>rpt_fraud_ops
+Reports · Cards · High
+Owner: Payments Engineering  |  Steward: S. Iyer
+Governance gaps: 2</title><rect class="plate" x="1016.0" y="317.3" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="317.3" width="168" height="24" rx="6"/><circle class="dot g1" cx="1028.0" cy="329.3" r="4.2"/><text x="1039.0" y="333.0">rpt_fraud_ops</text></g>
+<g class="node l-REPORT n-rpt_liquidity_coverage dn-SRC_CORE_BANKING dn-SRC_GL dn-SRC_MARKET dn-SRC_PAYMENTS dn-stg_accounts dn-stg_fx_rates dn-stg_gl_entries dn-stg_payments dn-fact_gl_balance dn-fact_payments dn-fact_transactions dn-ref_fx_rate dn-mart_liquidity dn-rpt_liquidity_coverage"><title>rpt_liquidity_coverage
+Reports · Risk · Critical
+Owner: Risk Analytics  |  Steward: NONE
+Governance gaps: 3</title><rect class="plate" x="1016.0" y="588.5" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="588.5" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="600.5" r="4.2"/><text x="1039.0" y="604.2">rpt_liquidity_coverage</text></g>
+<g class="node l-REPORT n-rpt_marketing_campaign dn-SRC_CRM dn-stg_customers dn-rpt_marketing_campaign"><title>rpt_marketing_campaign
+Reports · Customer · Medium
+Owner: NONE  |  Steward: NONE
+Governance gaps: 7</title><rect class="plate" x="1016.0" y="249.5" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="249.5" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="261.5" r="4.2"/><text x="1039.0" y="265.2">rpt_marketing_campaign</text></g>
+<g class="node l-REPORT n-rpt_monthly_pnl dn-SRC_CORE_BANKING dn-SRC_GL dn-SRC_MARKET dn-stg_accounts dn-stg_fx_rates dn-stg_gl_entries dn-dim_product dn-fact_gl_balance dn-ref_fx_rate dn-mart_finance_pnl dn-rpt_monthly_pnl"><title>rpt_monthly_pnl
+Reports · Finance · Critical
+Owner: NONE  |  Steward: NONE
+Governance gaps: 8</title><rect class="plate" x="1016.0" y="520.7" width="168" height="24" rx="6"/><rect class="box" x="1016.0" y="520.7" width="168" height="24" rx="6"/><circle class="dot g2" cx="1028.0" cy="532.7" r="4.2"/><text x="1039.0" y="536.4">rpt_monthly_pnl</text></g>
+</svg></div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Impact analysis: what breaks if a source fails?</h2>
+  <p class="sub">A recursive SQL query walks the lineage graph downstream. If <b class="mono">SRC_CORE_BANKING</b> goes
+  down, <b>19 assets</b> are affected across 4 waves, including
+  <b>7 reports (5 critical)</b>.</p>
+  <div class="cols">
+    <div class="card"><div class="waves"><div class="wave"><div class="tag">Wave 1</div><div><span class="pill STAGING" style="margin:2px 4px 2px 0">stg_accounts</span><span class="pill STAGING" style="margin:2px 4px 2px 0">stg_branch_ref</span></div></div><div class="wave"><div class="tag">Wave 2</div><div><span class="pill CORE" style="margin:2px 4px 2px 0">dim_account</span><span class="pill CORE" style="margin:2px 4px 2px 0">dim_branch</span><span class="pill CORE" style="margin:2px 4px 2px 0">dim_product</span><span class="pill CORE" style="margin:2px 4px 2px 0">fact_transactions</span><span class="pill MART" style="margin:2px 4px 2px 0">mart_branch_perf</span></div></div><div class="wave"><div class="tag">Wave 3</div><div><span class="pill MART" style="margin:2px 4px 2px 0">mart_churn_features</span><span class="pill MART" style="margin:2px 4px 2px 0">mart_customer_360</span><span class="pill MART" style="margin:2px 4px 2px 0">mart_finance_pnl</span><span class="pill MART" style="margin:2px 4px 2px 0">mart_liquidity</span><span class="pill MART" style="margin:2px 4px 2px 0">mart_regulatory</span><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_branch_scorecard</span></div></div><div class="wave"><div class="tag">Wave 4</div><div><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_aml_monitoring</span><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_basel_capital</span><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_customer_churn</span><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_exec_dashboard</span><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_liquidity_coverage</span><span class="pill REPORT" style="margin:2px 4px 2px 0">rpt_monthly_pnl</span></div></div></div></div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Single point of failure</th><th>Layer</th><th class="num">Assets</th><th class="num">Reports</th><th class="num">Critical</th></tr></thead>
+        <tbody><tr><td class="mono">SRC_CRM</td><td><span class="pill SOURCE">Sources</span></td><td class="num">17</td><td class="num">8</td><td class="num"><b>3</b></td></tr><tr><td class="mono">stg_customers</td><td><span class="pill STAGING">Staging</span></td><td class="num">16</td><td class="num">8</td><td class="num"><b>3</b></td></tr><tr><td class="mono">SRC_CORE_BANKING</td><td><span class="pill SOURCE">Sources</span></td><td class="num">19</td><td class="num">7</td><td class="num"><b>5</b></td></tr><tr><td class="mono">SRC_PAYMENTS</td><td><span class="pill SOURCE">Sources</span></td><td class="num">16</td><td class="num">7</td><td class="num"><b>4</b></td></tr><tr><td class="mono">stg_accounts</td><td><span class="pill STAGING">Staging</span></td><td class="num">16</td><td class="num">7</td><td class="num"><b>5</b></td></tr><tr><td class="mono">stg_payments</td><td><span class="pill STAGING">Staging</span></td><td class="num">15</td><td class="num">7</td><td class="num"><b>4</b></td></tr><tr><td class="mono">SRC_KYC</td><td><span class="pill SOURCE">Sources</span></td><td class="num">15</td><td class="num">6</td><td class="num"><b>3</b></td></tr><tr><td class="mono">stg_kyc_checks</td><td><span class="pill STAGING">Staging</span></td><td class="num">14</td><td class="num">6</td><td class="num"><b>3</b></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Governance and lineage gaps</h2>
+  <p class="sub">Every gap is one row in the <span class="mono">v_gaps</span> SQL view, so counting, ranking and drilling down are plain
+  <span class="mono">GROUP BY</span>s. Amber bars are asset gaps, red bars are lineage-edge gaps. "Crit." counts gaps on critical assets.</p>
+  <div class="card"><div class="bars"><div class="barrow"><div>No data steward</div><div class="bar"><span class="" style="width:100%"></span></div><div class="val"><b>34</b> · 15 crit.</div></div><div class="barrow"><div>No data-quality checks</div><div class="bar"><span class="" style="width:82%"></span></div><div class="val"><b>28</b> · 11 crit.</div></div><div class="barrow"><div>Undocumented asset</div><div class="bar"><span class="" style="width:68%"></span></div><div class="val"><b>23</b> · 11 crit.</div></div><div class="barrow"><div>No accountable owner</div><div class="bar"><span class="" style="width:50%"></span></div><div class="val"><b>17</b> · 6 crit.</div></div><div class="barrow"><div>PII not classified</div><div class="bar"><span class="" style="width:47%"></span></div><div class="val"><b>16</b> · 6 crit.</div></div><div class="barrow"><div>Missing from catalog</div><div class="bar"><span class="" style="width:38%"></span></div><div class="val"><b>13</b> · 4 crit.</div></div><div class="barrow"><div>Freshness SLA breached</div><div class="bar"><span class="" style="width:35%"></span></div><div class="val"><b>12</b> · 6 crit.</div></div><div class="barrow"><div>Undocumented lineage edge</div><div class="bar"><span class="edge" style="width:18%"></span></div><div class="val"><b>6</b> · 3 crit.</div></div><div class="barrow"><div>Layer-skipping lineage</div><div class="bar"><span class="edge" style="width:12%"></span></div><div class="val"><b>4</b> · 1 crit.</div></div><div class="barrow"><div>Dead end (no consumers)</div><div class="bar"><span class="" style="width:6%"></span></div><div class="val"><b>2</b> · 0 crit.</div></div><div class="barrow"><div>Manual spreadsheet hand-off</div><div class="bar"><span class="edge" style="width:6%"></span></div><div class="val"><b>2</b> · 1 crit.</div></div></div></div>
+</section>
+
+<section>
+  <h2>Target Operating Model: current vs target maturity</h2>
+  <p class="sub">Coverage is measured directly from the metadata and mapped to a 1-5 scale
+  (<span class="mono">score = 1 + 4 x coverage</span>, criticality-weighted). Overall weighted maturity is
+  <b>3.36</b> against a target of <b>4.28</b>.</p>
+  <div class="cols" style="grid-template-columns:minmax(300px,1fr) 1.5fr">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center"><svg class="radar" viewBox="0 0 580 400" role="img" aria-label="Radar chart of current versus target maturity"><polygon class="ring" points="290.0,170.4 315.6,185.2 315.6,214.8 290.0,229.6 264.4,214.8 264.4,185.2"/><text class="ringlbl" x="294" y="181.4">1</text><polygon class="ring" points="290.0,140.8 341.3,170.4 341.3,229.6 290.0,259.2 238.7,229.6 238.7,170.4"/><text class="ringlbl" x="294" y="151.8">2</text><polygon class="ring" points="290.0,111.2 366.9,155.6 366.9,244.4 290.0,288.8 213.1,244.4 213.1,155.6"/><text class="ringlbl" x="294" y="122.2">3</text><polygon class="ring" points="290.0,81.6 392.5,140.8 392.5,259.2 290.0,318.4 187.5,259.2 187.5,140.8"/><text class="ringlbl" x="294" y="92.6">4</text><polygon class="ring" points="290.0,52.0 418.2,126.0 418.2,274.0 290.0,348.0 161.8,274.0 161.8,126.0"/><text class="ringlbl" x="294" y="63.0">5</text><line class="axis" x1="290" y1="200" x2="290.0" y2="52.0"/><text x="290.0" y="30.8" text-anchor="middle">Ownership &amp; Governance</text><line class="axis" x1="290" y1="200" x2="418.2" y2="126.0"/><text x="440.0" y="117.4" text-anchor="start">Privacy &amp; Security</text><line class="axis" x1="290" y1="200" x2="418.2" y2="274.0"/><text x="440.0" y="290.6" text-anchor="start">Data Quality</text><line class="axis" x1="290" y1="200" x2="290.0" y2="348.0"/><text x="290.0" y="377.2" text-anchor="middle">Metadata &amp; Catalog</text><line class="axis" x1="290" y1="200" x2="161.8" y2="274.0"/><text x="140.0" y="290.6" text-anchor="end">Lineage Integrity</text><line class="axis" x1="290" y1="200" x2="161.8" y2="126.0"/><text x="140.0" y="117.4" text-anchor="end">Automation &amp; Freshness</text><polygon class="tgt" points="290.0,66.8 405.4,133.4 392.5,259.2 290.0,318.4 174.6,266.6 187.5,140.8"/><polygon class="now" points="290.0,132.8 362.8,158.0 362.3,241.7 290.0,304.5 169.0,269.9 175.7,134.0"/></svg>
+      <div class="keyline"><span><i></i>Current</span><span><i class="t"></i>Target</span></div></div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Dimension</th><th>Maturity (tick = target)</th><th class="num">Now</th><th class="num">Target</th><th class="num">Gap</th></tr></thead>
+        <tbody><tr><td><b>Ownership &amp; Governance</b><div style="color:var(--muted);font-size:12.5px">Criticality-weighted share of assets that have both an accountable owner and a data steward</div></td><td><div class="meter" style="--now:45%;--target:90%"><span class="fill low"></span><span class="tick"></span></div></td><td class="num">2.27</td><td class="num">4.50</td><td class="num"><b>-2.23</b></td></tr><tr><td><b>Privacy &amp; Security</b><div style="color:var(--muted);font-size:12.5px">Criticality-weighted share of PII-bearing assets that are classified</div></td><td><div class="meter" style="--now:57%;--target:90%"><span class="fill low"></span><span class="tick"></span></div></td><td class="num">2.84</td><td class="num">4.50</td><td class="num"><b>-1.66</b></td></tr><tr><td><b>Data Quality</b><div style="color:var(--muted);font-size:12.5px">Criticality-weighted share of assets covered by automated data-quality checks</div></td><td><div class="meter" style="--now:56%;--target:80%"><span class="fill mid"></span><span class="tick"></span></div></td><td class="num">2.82</td><td class="num">4.00</td><td class="num"><b>-1.18</b></td></tr><tr><td><b>Metadata &amp; Catalog</b><div style="color:var(--muted);font-size:12.5px">Criticality-weighted average of catalog registration and documentation coverage</div></td><td><div class="meter" style="--now:71%;--target:80%"><span class="fill mid"></span><span class="tick"></span></div></td><td class="num">3.53</td><td class="num">4.00</td><td class="num"><b>-0.47</b></td></tr><tr><td><b>Lineage Integrity</b><div style="color:var(--muted);font-size:12.5px">Average of documented-edge share and share of edges that follow the governed layer flow</div></td><td><div class="meter" style="--now:94%;--target:90%"><span class="fill hi"></span><span class="tick"></span></div></td><td class="num">4.72</td><td class="num">4.50</td><td class="num"><span class="pill ok">target met</span></td></tr><tr><td><b>Automation &amp; Freshness</b><div style="color:var(--muted);font-size:12.5px">Average of automated-edge share and share of assets refreshed within their SLA</div></td><td><div class="meter" style="--now:89%;--target:80%"><span class="fill hi"></span><span class="tick"></span></div></td><td class="num">4.46</td><td class="num">4.00</td><td class="num"><span class="pill ok">target met</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Remediation backlog</h2>
+  <p class="sub">Ranked by <span class="mono">risk = criticality x gaps x (1 + downstream assets / 5)</span>.
+  Note how staging tables, which rarely get attention, rank high because everything downstream depends on them.</p>
+  <div class="card table-scroll">
+    <table>
+      <thead><tr><th class="num">#</th><th>Asset</th><th>Layer</th><th>Criticality</th><th>Gaps</th><th class="num">Downstream</th><th class="num">Risk</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="mono">stg_accounts</td><td><span class="pill STAGING">Staging</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">Undocumented asset</span><span class="chip">Missing from catalog</span><span class="chip">PII not classified</span></td><td class="num">16</td><td class="num"><b>75.6</b></td></tr><tr><td class="num">2</td><td class="mono">fact_transactions</td><td><span class="pill CORE">Core warehouse</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">PII not classified</span><span class="chip">Freshness SLA breached</span></td><td class="num">11</td><td class="num"><b>51.2</b></td></tr><tr><td class="num">3</td><td class="mono">stg_payments</td><td><span class="pill STAGING">Staging</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">Undocumented asset</span><span class="chip">Undocumented lineage edge</span></td><td class="num">15</td><td class="num"><b>48.0</b></td></tr><tr><td class="num">4</td><td class="mono">mart_regulatory</td><td><span class="pill MART">Data marts</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">Undocumented asset</span><span class="chip">Missing from catalog</span><span class="chip">PII not classified</span><span class="chip">Freshness SLA breached</span></td><td class="num">2</td><td class="num"><b>39.2</b></td></tr><tr><td class="num">5</td><td class="mono">dim_customer</td><td><span class="pill CORE">Core warehouse</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">PII not classified</span></td><td class="num">11</td><td class="num"><b>38.4</b></td></tr><tr><td class="num">6</td><td class="mono">stg_gl_entries</td><td><span class="pill STAGING">Staging</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">Missing from catalog</span></td><td class="num">10</td><td class="num"><b>36.0</b></td></tr><tr><td class="num">7</td><td class="mono">stg_kyc_checks</td><td><span class="pill STAGING">Staging</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No data steward</span><span class="chip">Undocumented asset</span><span class="chip">PII not classified</span></td><td class="num">14</td><td class="num"><b>34.2</b></td></tr><tr><td class="num">8</td><td class="mono">SRC_LOAN_ORIG</td><td><span class="pill SOURCE">Sources</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">PII not classified</span></td><td class="num">9</td><td class="num"><b>33.6</b></td></tr><tr><td class="num">9</td><td class="mono">SRC_PAYMENTS</td><td><span class="pill SOURCE">Sources</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No data-quality checks</span><span class="chip">PII not classified</span></td><td class="num">16</td><td class="num"><b>33.6</b></td></tr><tr><td class="num">10</td><td class="mono">stg_loans</td><td><span class="pill STAGING">Staging</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">Missing from catalog</span><span class="chip">PII not classified</span><span class="chip">Freshness SLA breached</span></td><td class="num">6</td><td class="num"><b>33.0</b></td></tr><tr><td class="num">11</td><td class="mono">rpt_monthly_pnl</td><td><span class="pill REPORT">Reports</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">Undocumented asset</span><span class="chip">Missing from catalog</span><span class="chip">Layer-skipping lineage</span><span class="chip">Manual spreadsheet hand-off</span><span class="chip">Undocumented lineage edge</span></td><td class="num">0</td><td class="num"><b>32.0</b></td></tr><tr><td class="num">12</td><td class="mono">stg_card_txn</td><td><span class="pill STAGING">Staging</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">No data-quality checks</span><span class="chip">PII not classified</span></td><td class="num">7</td><td class="num"><b>28.8</b></td></tr><tr><td class="num">13</td><td class="mono">mart_credit_risk</td><td><span class="pill MART">Data marts</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">Undocumented asset</span><span class="chip">Undocumented lineage edge</span></td><td class="num">2</td><td class="num"><b>28.0</b></td></tr><tr><td class="num">14</td><td class="mono">fact_card_txn</td><td><span class="pill CORE">Core warehouse</span></td><td><span class="pill crit3">High</span></td><td><span class="chip">No accountable owner</span><span class="chip">No data steward</span><span class="chip">PII not classified</span><span class="chip">Freshness SLA breached</span></td><td class="num">6</td><td class="num"><b>26.4</b></td></tr><tr><td class="num">15</td><td class="mono">SRC_GL</td><td><span class="pill SOURCE">Sources</span></td><td><span class="pill crit4">Critical</span></td><td><span class="chip">No data steward</span><span class="chip">Freshness SLA breached</span></td><td class="num">11</td><td class="num"><b>25.6</b></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Suggested roadmap</h2>
+  <p class="sub">Dimensions are phased by weighted gap (weight x distance to target). Dimensions already at target move to "sustain".</p>
+  <div class="phases"><div class="card phase p1"><div class="when">0 - 3 months</div><h3>Fix the foundations</h3><ul><li><b>Ownership &amp; Governance</b> (2.3 to 4.5): Appoint accountable owners and stewards for every critical asset and publish a RACI per data domain.</li><li><b>Privacy &amp; Security</b> (2.8 to 4.5): Classify every PII asset and propagate the tags downstream through lineage; apply masking policies.</li></ul></div><div class="card phase p2"><div class="when">3 - 6 months</div><h3>Close remaining gaps</h3><ul><li><b>Data Quality</b> (2.8 to 4.0): Embed automated DQ rules (completeness, validity, timeliness) at staging and report layers, critical assets first.</li><li><b>Metadata &amp; Catalog</b> (3.5 to 4.0): Onboard every asset to the catalog with business definitions and make documentation a release gate.</li></ul></div><div class="card phase p3"><div class="when">Ongoing</div><h3>Sustain what already works</h3><ul><li><b>Lineage Integrity</b> (already 4.7, target 4.5): Retire layer-skipping paths and spreadsheet hand-offs; enforce source &gt; staging &gt; core &gt; mart &gt; report.</li><li><b>Automation &amp; Freshness</b> (already 4.5, target 4.0): Replace manual hand-offs with orchestrated pipelines and alert on freshness SLA breaches.</li></ul></div></div>
+</section>
+
+<footer>
+  Built with <code>python run_all.py</code>. Data is synthetic. SQL lives in <code>sql/</code>, the pipeline in <code>src/</code>.
+</footer>
+
+</div>
+</body>
+</html>
